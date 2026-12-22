@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bharat Yatra — Project Showcase &amp; Interactive Demo | Jyoti Kumari</title>
+  <meta name="description" content="Interactive showcase and client-side demo of Bharat Yatra, an Indian Railway ticket booking application by Jyoti Kumari (@jyotiuit)." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Back to Jyoti Kumari Portfolio">
+        <span class="brand-mark">BY</span>
+        <span class="brand-text">Bharat Yatra</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Bharat Yatra Navigation">
+        <a href="index.html">&larr; Portfolio</a>
+        <a href="#demo">Interactive Demo</a>
+        <a href="#architecture">Architecture &amp; API</a>
+        <a href="https://github.com/jyotiuit/Bharat-Yatra" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub Repo</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <span class="eyebrow">Project Showcase &middot; By Jyoti Kumari (@jyotiuit)</span>
+        <h1>Bharat Yatra — Indian Railway Booking Platform</h1>
+        <p class="lead">
+          Search trains by route and date, reserve tickets with instant fare calculation and PNR generation, verify PNR status, and manage schedules as an admin.
+        </p>
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-primary">Try Live Interactive Demo</a>
+          <a href="https://github.com/jyotiuit/Bharat-Yatra" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Bharat-Yatra (v1)</a>
+          <a href="https://github.com/jyotiuit/Bharat-Yatra-v2" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Bharat-Yatra-v2</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Interactive Client-Side Simulation</span>
+          <h2>Experience Bharat Yatra</h2>
+          <p class="section-sub">
+            Static GitHub Pages edition powered by <code>localStorage</code> so you can test the full Search &rarr; Book &rarr; PNR &rarr; Admin workflow directly in your browser.
+          </p>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="Bharat Yatra Modules">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="search-panel">Search &amp; Book Trains</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="pnr-panel">Check PNR Status</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="admin-panel">Admin: Add Train</button>
+        </div>
+
+        <div class="demo-surface">
+          <!-- Search & Book Panel -->
+          <div id="search-panel" class="tab-panel active" role="tabpanel">
+            <div class="panel-grid">
+              <form id="demoSearchForm" class="demo-form">
+                <h3>Book Your Ticket</h3>
+                <label>
+                  From Station
+                  <input type="text" id="fromStation" placeholder="e.g., New Delhi" required />
+                </label>
+                <label>
+                  To Station
+                  <input type="text" id="toStation" placeholder="e.g., Varanasi" required />
+                </label>
+                <label>
+                  Journey Date
+                  <input type="date" id="journeyDate" required />
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Search Trains</button>
+                  <button type="button" id="showAllTrainsBtn" class="btn btn-secondary">Show All Trains</button>
+                </div>
+                <p class="helper-hint">
+                  Tip: Click <strong>Show All Trains</strong> to browse preloaded routes or use quick-fill routes below.
+                </p>
+                <div class="quick-routes" id="quickRoutes"></div>
+              </form>
+
+              <div class="results-pane">
+                <div class="pane-head">
+                  <h3>Available Trains</h3>
+                  <span id="resultsCount" class="pill">Ready</span>
+                </div>
+                <div id="trainResultsList" class="results-list"></div>
+
+                <form id="demoBookForm" class="booking-drawer hidden">
+                  <div class="pane-head">
+                    <h4>Book Ticket: <span id="selectedTrainLabel"></span></h4>
+                    <button type="button" id="cancelBookBtn" class="text-link">Cancel</button>
+                  </div>
+                  <input type="hidden" id="bookTrainId" />
+                  <div class="two-col">
+                    <label>
+                      Passenger Name
+                      <input type="text" id="passengerName" placeholder="Full Name" required />
+                    </label>
+                    <label>
+                      Age
+                      <input type="number" id="passengerAge" min="1" max="120" placeholder="Age" required />
+                    </label>
+                  </div>
+                  <div class="three-col">
+                    <label>
+                      Gender
+                      <select id="passengerGender">
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </label>
+                    <label>
+                      Class
+                      <select id="travelClass">
+                        <option value="SL">Sleeper (SL)</option>
+                        <option value="3AC">3AC</option>
+                      </select>
+                    </label>
+                    <label>
+                      Seats
+                      <input type="number" id="seatCount" min="1" max="6" value="1" required />
+                    </label>
+                  </div>
+                  <div class="fare-bar">
+                    <span>Estimated Fare: <strong id="farePreview">&#8377;0</strong></span>
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                  </div>
+                </form>
+
+                <div id="bookingConfirmation" class="confirmation-box hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PNR Status Panel -->
+          <div id="pnr-panel" class="tab-panel" role="tabpanel">
+            <div class="panel-grid">
+              <form id="demoPnrForm" class="demo-form">
+                <h3>Check PNR Status</h3>
+                <label>
+                  Enter PNR Number
+                  <input type="text" id="pnrInput" placeholder="e.g., PNR482910" required />
+                </label>
+                <button type="submit" class="btn btn-primary">Check Status</button>
+                <p class="helper-hint">Try sample PNR <code>PNR482910</code> or any PNR generated from your bookings.</p>
+              </form>
+              <div class="results-pane">
+                <div class="pane-head">
+                  <h3>PNR Details</h3>
+                  <button type="button" id="resetDemoBtn" class="text-link">Reset Demo Data</button>
+                </div>
+                <div id="pnrOutput" class="pnr-card-area">
+                  <p class="muted">Enter a PNR number to inspect passenger, train, class, fare, and booking status.</p>
+                </div>
+                <div id="recentBookingsList" class="recent-bookings"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Add Train Panel -->
+          <div id="admin-panel" class="tab-panel" role="tabpanel">
+            <div class="panel-grid">
+              <form id="demoAdminForm" class="demo-form">
+                <h3>Add New Train (Admin)</h3>
+                <div class="two-col">
+                  <label>
+                    Train Name
+                    <input type="text" id="adminTrainName" placeholder="e.g., Vande Bharat Express" required />
+                  </label>
+                  <label>
+                    Train Number
+                    <input type="text" id="adminTrainNumber" placeholder="e.g., 22436" required />
+                  </label>
+                </div>
+                <div class="two-col">
+                  <label>
+                    From Station
+                    <input type="text" id="adminFrom" placeholder="e.g., New Delhi" required />
+                  </label>
+                  <label>
+                    To Station
+                    <input type="text" id="adminTo" placeholder="e.g., Varanasi" required />
+                  </label>
+                </div>
+                <div class="three-col">
+                  <label>
+                    Date
+                    <input type="date" id="adminDate" required />
+                  </label>
+                  <label>
+                    Total Seats
+                    <input type="number" id="adminSeats" min="10" value="120" required />
+                  </label>
+                  <label>
+                    Base Fare (&#8377;)
+                    <input type="number" id="adminFare" min="50" value="950" required />
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Train to Schedule</button>
+                <div id="adminFeedback" class="helper-hint"></div>
+              </form>
+              <div class="results-pane">
+                <h3>How This Maps to the Express Backend</h3>
+                <p class="muted">
+                  In the Node.js repositories, submitting this form sends a <code>POST /add-train</code> request, appends the record to <code>data/trains.json</code>, and immediately makes the route searchable for passengers.
+                </p>
+                <ul class="mini-features">
+                  <li><code>POST /add-train</code> &mdash; Store new train schedule</li>
+                  <li><code>POST /search-trains</code> &amp; <code>POST /api/search</code> &mdash; Match origin, destination &amp; date</li>
+                  <li><code>GET /book-ticket</code> &amp; <code>POST /book-ticket</code> &mdash; Reserve seats &amp; issue PNR</li>
+                  <li><code>POST /register</code>, <code>POST /send-otp</code>, <code>POST /verify-otp</code>, <code>POST /login</code> &mdash; Auth routes</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">System Overview</span>
+          <h2>Architecture &amp; Repository Evolution</h2>
+        </div>
+        <div class="spotlight-grid">
+          <div class="spotlight-card">
+            <h3><code>Bharat-Yatra</code> (Full-Stack v1)</h3>
+            <ul>
+              <li><strong>Frontend:</strong> 8 HTML pages (<code>index.html</code>, <code>search-trains.html</code>, <code>results.html</code>, <code>book.html</code>, <code>pnr.html</code>, <code>login.html</code>, <code>register.html</code>, <code>admin-add-train.html</code>) styled with CSS3 and connected via Fetch/LocalStorage.</li>
+              <li><strong>Backend:</strong> Express 5 server with modular <code>routes/auth.js</code> and <code>routes/train.js</code> plus JSON storage (<code>users.json</code>, <code>trains.json</code>, <code>bookings.json</code>).</li>
+            </ul>
+          </div>
+          <div class="spotlight-card">
+            <h3><code>Bharat-Yatra-v2</code> (Streamlined Server)</h3>
+            <ul>
+              <li><strong>Unified Server:</strong> Consolidated <code>server.js</code> serving static assets and server-rendered HTML responses for train search, booking forms, and instant PNR receipts.</li>
+              <li><strong>Fare &amp; PNR Logic:</strong> Computes <code>totalFare = fare &times; seats</code> and generates unique <code>PNR</code> confirmation numbers persisted to <code>bookings.json</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Bharat Yatra</strong> &middot; Created by <a href="index.html">Jyoti Kumari (@jyotiuit)</a>
+        <p class="footer-note">Interactive showcase built for GitHub Pages.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Portfolio Home</a>
+        <a href="https://www.linkedin.com/in/jyoti-kumari-b7b185259" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/jyotiuit/Bharat-Yatra" target="_blank" rel="noopener noreferrer">Bharat-Yatra</a>
+        <a href="https://github.com/jyotiuit/Bharat-Yatra-v2" target="_blank" rel="noopener noreferrer">Bharat-Yatra-v2</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/portfolio.js"></script>
+  <script src="js/bharat-yatra-demo.js"></script>
+</body>
+</html>
